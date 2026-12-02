@@ -1,0 +1,67 @@
+---
+---
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="/" class="brand" aria-label="SipMail home">
+      <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="8" y="9" width="16" height="14" rx="2.5" fill="none" stroke="#fff" stroke-width="2.2"></rect>
+        <path d="M8.5 11.5 16 17l7.5-5.5" fill="none" stroke="#3ee08f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+      <span>SipMail</span>
+    </a>
+    <nav class="links" aria-label="Primary">
+      <a href="#how-it-works">How it works</a>
+      <a href="#developers">Developers</a>
+      <a href="#alerts">Reports</a>
+      <a href="#">Docs</a>
+      <a href="#">Pricing</a>
+    </nav>
+    <a href="#get-started" class="btn btn-primary small">Get started</a>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(8, 8, 8, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    font-size: 15px;
+  }
+  .links {
+    display: flex;
+    gap: 28px;
+    font-size: 14px;
+    color: var(--text-2);
+  }
+  .links a:hover {
+    color: var(--text);
+  }
+  .small {
+    height: 34px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+  @media (max-width: 820px) {
+    .links {
+      display: none;
+    }
+  }
+</style>

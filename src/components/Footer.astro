@@ -1,0 +1,64 @@
+---
+const links = ["Product", "Documentation", "Pricing", "GitHub", "Contact"];
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="container inner">
+    <div class="brand">
+      <svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="8" y="9" width="16" height="14" rx="2.5" fill="none" stroke="#fff" stroke-width="2.2"></rect>
+        <path d="M8.5 11.5 16 17l7.5-5.5" fill="none" stroke="#3ee08f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+      <span>SipMail</span>
+    </div>
+    <nav aria-label="Footer">
+      {links.map((l) => <a href="#">{l}</a>)}
+    </nav>
+    <p class="copy">© {year} SipMail</p>
+  </div>
+</footer>
+
+<style>
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 0;
+  }
+  .inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 15px;
+  }
+  nav {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    color: var(--text-2);
+  }
+  nav a:hover {
+    color: var(--text);
+  }
+  .copy {
+    font-size: 13px;
+    color: var(--text-3);
+  }
+  @media (max-width: 720px) {
+    .inner {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    nav {
+      gap: 14px 24px;
+    }
+  }
+</style>

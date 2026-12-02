@@ -1,0 +1,52 @@
+---
+---
+
+<section class="section final">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="container inner">
+    <h2>Build better products by listening to your customers.</h2>
+    <p>Integrate once. Stay informed every day.</p>
+    <a href="#" class="btn btn-primary">Get started</a>
+  </div>
+</section>
+
+<style>
+  .final {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 140px 0;
+  }
+  .glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(45% 60% at 50% 100%, rgba(62, 224, 143, 0.1), transparent 70%);
+  }
+  .inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  h2 {
+    max-width: 760px;
+    font-size: clamp(32px, 5vw, 56px);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    font-weight: 600;
+  }
+  p {
+    margin-top: 20px;
+    font-size: 18px;
+    color: var(--text-2);
+  }
+  .btn {
+    margin-top: 36px;
+  }
+  @media (max-width: 720px) {
+    .final {
+      padding: 90px 0;
+    }
+  }
+</style>

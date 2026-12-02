@@ -1,0 +1,416 @@
+---
+const counts = [
+  { label: "Feedback", value: "124", delta: "+12%", up: true, bars: [38, 52, 44, 61, 58, 72, 100] },
+  { label: "Support requests", value: "18", delta: "−4%", up: false, bars: [70, 64, 80, 58, 66, 52, 60] },
+  { label: "Reviews", value: "32", delta: "+9%", up: true, bars: [30, 42, 40, 55, 50, 68, 78] },
+];
+
+const pains = [
+  { text: "Checkout fails on Safari", n: 14 },
+  { text: "Slow load after login", n: 9 },
+  { text: "Invoice PDF missing tax ID", n: 6 },
+];
+---
+
+<section class="section" id="alerts">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Never miss important feedback</span>
+      <h2>The signal, without the noise.</h2>
+      <p>A calm daily summary for everything. An immediate email for the one thing that can't wait.</p>
+    </div>
+
+    <div class="panels">
+      <!-- Daily digest -->
+      <article class="panel">
+        <header class="panel-head">
+          <span class="tag"><i class="d green"></i>Daily digest</span>
+          <span class="mono time">7:00 AM</span>
+        </header>
+        <h3>One email. Every morning.</h3>
+        <p class="lede">Everything your customers said in the last 24 hours, in a single message.</p>
+
+        <div class="card">
+          <div class="card-top">
+            <span>Your Daily Product Report</span>
+            <span class="mono muted">vs. previous day</span>
+          </div>
+          <ul class="counts">
+            {counts.map((c) => (
+              <li>
+                <div class="c-left">
+                  <span class="c-label">{c.label}</span>
+                  <span class="c-value">{c.value}</span>
+                </div>
+                <svg class="spark" viewBox="0 0 70 28" aria-hidden="true">
+                  {c.bars.map((b, i) => (
+                    <rect x={i * 10} y={28 - (b / 100) * 28} width="6" height={(b / 100) * 28} rx="1" fill={i === c.bars.length - 1 ? "var(--accent)" : "#2c2c31"} />
+                  ))}
+                </svg>
+                <span class:list={["delta mono", { up: c.up }]}>{c.delta}</span>
+              </li>
+            ))}
+          </ul>
+          <div class="pains">
+            <h4>Top customer pain points</h4>
+            <ul>
+              {pains.map((p) => (
+                <li>
+                  <span>{p.text}</span>
+                  <span class="bar"><i style={`width:${(p.n / 14) * 100}%`}></i></span>
+                  <b class="mono">{p.n}</b>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- Instant alert -->
+      <article class="panel danger" id="instant">
+        <header class="panel-head">
+          <span class="tag red"><i class="d red"></i>Instant alerts</span>
+          <span class="mono time">Just now</span>
+        </header>
+        <h3>Critical issues don't wait.</h3>
+        <p class="lede">When something urgent comes in, you get an email immediately. No waiting for morning.</p>
+
+        <div class="card alert">
+          <div class="alert-bar"></div>
+          <div class="alert-body">
+            <div class="meta">
+              <div class="avatar">!</div>
+              <div class="meta-text">
+                <strong>SipMail Alerts</strong>
+                <span>alerts@sipmail.dev · to you</span>
+              </div>
+              <span class="mono muted when">8:42 AM</span>
+            </div>
+            <div class="sev">
+              <span class="chip">Critical</span>
+              <span class="mono muted">12 reports in 14 minutes</span>
+            </div>
+            <h4 class="a-title">Payment failures reported by 12 customers</h4>
+            <p class="a-desc">Customers are unable to complete checkout. Most recent reports below.</p>
+            <ul class="msgs">
+              <li><span class="mono">8:41</span><q>Payment is not working</q></li>
+              <li><span class="mono">8:39</span><q>Card gets declined every time, tried twice</q></li>
+              <li><span class="mono">8:36</span><q>Stuck on "Processing…" after clicking pay</q></li>
+            </ul>
+            <p class="a-foot">Sent immediately. Separate from your daily report.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .panels {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .panel {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--bg-panel);
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    min-width: 0;
+  }
+  .panel::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 160px;
+    pointer-events: none;
+    background: radial-gradient(70% 100% at 50% 0%, rgba(62, 224, 143, 0.08), transparent 80%);
+  }
+  .panel.danger::before {
+    background: radial-gradient(70% 100% at 50% 0%, rgba(255, 90, 95, 0.1), transparent 80%);
+  }
+  .panel > * {
+    position: relative;
+  }
+  .panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+  }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+  .tag.red {
+    color: var(--danger);
+  }
+  .d {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+  .d.green { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+  .d.red { background: var(--danger); box-shadow: 0 0 8px var(--danger); }
+  .time {
+    font-size: 12px;
+    color: var(--text-3);
+  }
+  .panel h3 {
+    font-size: 26px;
+    letter-spacing: -0.03em;
+    font-weight: 600;
+    line-height: 1.15;
+  }
+  .lede {
+    margin-top: 10px;
+    color: var(--text-2);
+    font-size: 15px;
+    max-width: 440px;
+  }
+
+  .card {
+    margin-top: 28px;
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    background: #0a0a0b;
+    overflow: hidden;
+  }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .muted {
+    color: var(--text-3);
+    font-weight: 400;
+    font-size: 11.5px;
+  }
+  .counts li {
+    display: grid;
+    grid-template-columns: 1fr 70px 52px;
+    align-items: center;
+    gap: 18px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .c-left {
+    display: flex;
+    flex-direction: column;
+  }
+  .c-label {
+    font-size: 12px;
+    color: var(--text-3);
+  }
+  .c-value {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
+  .spark {
+    width: 70px;
+    height: 28px;
+  }
+  .delta {
+    justify-self: end;
+    font-size: 12px;
+    color: var(--text-2);
+  }
+  .delta.up {
+    color: var(--accent);
+  }
+  .pains {
+    padding: 14px 16px 16px;
+  }
+  .pains h4 {
+    margin: 0 0 6px;
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-3);
+  }
+  .pains li {
+    display: grid;
+    grid-template-columns: 1fr 80px 24px;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 0;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text-2);
+  }
+  .pains li:first-child {
+    border-top: 0;
+  }
+  .bar {
+    height: 3px;
+    border-radius: 2px;
+    background: #1c1c20;
+    overflow: hidden;
+  }
+  .bar i {
+    display: block;
+    height: 100%;
+    background: var(--text-2);
+  }
+  .pains b {
+    text-align: right;
+    font-weight: 500;
+    font-size: 12px;
+    color: var(--text);
+  }
+
+  /* alert card */
+  .card.alert {
+    display: flex;
+    border-color: rgba(255, 90, 95, 0.35);
+    box-shadow: 0 0 60px -30px rgba(255, 90, 95, 0.5);
+  }
+  .alert-bar {
+    width: 3px;
+    background: var(--danger);
+    flex-shrink: 0;
+  }
+  .alert-body {
+    padding: 16px 18px 18px;
+    min-width: 0;
+    flex: 1;
+  }
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--danger);
+    background: var(--danger-dim);
+    border: 1px solid rgba(255, 90, 95, 0.35);
+    flex-shrink: 0;
+  }
+  .meta-text {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    line-height: 1.35;
+  }
+  .meta-text strong {
+    font-size: 13px;
+  }
+  .meta-text span {
+    font-size: 11.5px;
+    color: var(--text-3);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sev {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .chip {
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--danger);
+    background: var(--danger-dim);
+    border: 1px solid rgba(255, 90, 95, 0.35);
+  }
+  .a-title {
+    margin: 12px 0 0;
+    font-size: 19px;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+  }
+  .a-desc {
+    margin-top: 6px;
+    font-size: 13.5px;
+    color: var(--text-2);
+  }
+  .msgs {
+    margin-top: 18px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #0d0d0e;
+  }
+  .msgs li {
+    display: flex;
+    gap: 14px;
+    padding: 10px 14px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text);
+  }
+  .msgs li:first-child {
+    border-top: 0;
+  }
+  .msgs span {
+    font-size: 11.5px;
+    color: var(--text-3);
+    padding-top: 1px;
+  }
+  .a-foot {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text-3);
+  }
+  q {
+    quotes: none;
+    color: var(--text-2);
+  }
+
+  @media (max-width: 960px) {
+    .panels {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 480px) {
+    .card-top .muted {
+      display: none;
+    }
+    .panel {
+      padding: 20px 16px;
+    }
+    .counts li {
+      grid-template-columns: 1fr 56px 44px;
+      gap: 10px;
+    }
+    .spark {
+      width: 56px;
+    }
+    .pains li {
+      grid-template-columns: 1fr 50px 20px;
+      gap: 10px;
+    }
+  }
+</style>

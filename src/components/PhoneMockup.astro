@@ -1,0 +1,247 @@
+---
+---
+
+<div class="phone" role="img" aria-label="Phone lock screen showing a critical issue notification: Payment failures reported by 12 customers">
+  <div class="btn-side b1"></div>
+  <div class="btn-side b2"></div>
+  <div class="btn-side b3"></div>
+  <div class="btn-side pwr"></div>
+
+  <div class="screen">
+    <div class="island"></div>
+
+    <div class="status">
+      <span></span>
+      <span class="status-icons">
+        <svg width="17" height="11" viewBox="0 0 17 11" fill="#fff"><rect x="0" y="7" width="3" height="4" rx="0.8"/><rect x="4.5" y="5" width="3" height="6" rx="0.8"/><rect x="9" y="2.5" width="3" height="8.5" rx="0.8"/><rect x="13.5" y="0" width="3" height="11" rx="0.8"/></svg>
+        <svg width="24" height="11" viewBox="0 0 24 11" fill="none"><rect x="0.5" y="0.5" width="20" height="10" rx="3" stroke="#fff" stroke-opacity="0.5"/><rect x="2" y="2" width="14" height="7" rx="1.8" fill="#fff"/><rect x="22" y="3.5" width="1.6" height="4" rx="0.8" fill="#fff" fill-opacity="0.5"/></svg>
+      </span>
+    </div>
+
+    <div class="lock">
+      <svg class="lock-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      <div class="date">Wednesday, 2 December</div>
+      <div class="time">9:41</div>
+    </div>
+
+    <div class="notifs">
+      <article class="notif critical">
+        <header>
+          <span class="app">
+            <span class="app-icon"><svg width="10" height="10" viewBox="0 0 32 32"><rect x="6" y="8" width="20" height="16" rx="3" fill="none" stroke="#fff" stroke-width="3"/><path d="M7 11l9 6.5L25 11" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            SIPMAIL ALERTS
+          </span>
+          <span class="when">Just now</span>
+        </header>
+        <h3><span class="dot"></span>Critical issue detected</h3>
+        <p>Payment failures reported by 12 customers.</p>
+      </article>
+
+      <article class="notif">
+        <header>
+          <span class="app">
+            <span class="app-icon green"><svg width="10" height="10" viewBox="0 0 32 32"><rect x="6" y="8" width="20" height="16" rx="3" fill="none" stroke="#04140b" stroke-width="3"/><path d="M7 11l9 6.5L25 11" fill="none" stroke="#04140b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            SIPMAIL DIGEST
+          </span>
+          <span class="when">7:00 AM</span>
+        </header>
+        <h3>Your Daily Product Report</h3>
+        <p>124 feedback · 18 support requests · 5 urgent</p>
+      </article>
+    </div>
+
+    <div class="bottom">
+      <span class="quick"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h6v5l-1.5 2v13h-3V9L9 7z"/></svg></span>
+      <span class="quick"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+    </div>
+    <div class="home-bar"></div>
+  </div>
+</div>
+
+<style>
+  .phone {
+    position: relative;
+    width: 288px;
+    height: 590px;
+    padding: 9px;
+    border-radius: 50px;
+    background: linear-gradient(160deg, #2b2b2f, #121214 40%, #1b1b1e);
+    box-shadow:
+      0 0 0 1px #3a3a40,
+      0 40px 80px -20px rgba(0, 0, 0, 0.9),
+      0 0 120px -40px rgba(255, 90, 95, 0.25);
+    flex-shrink: 0;
+  }
+  .btn-side {
+    position: absolute;
+    width: 3px;
+    background: #2a2a2e;
+    border-radius: 2px;
+  }
+  .b1 { left: -3px; top: 96px; height: 24px; }
+  .b2 { left: -3px; top: 140px; height: 44px; }
+  .b3 { left: -3px; top: 194px; height: 44px; }
+  .pwr { right: -3px; top: 160px; height: 70px; }
+
+  .screen {
+    position: relative;
+    height: 100%;
+    border-radius: 42px;
+    overflow: hidden;
+    background:
+      radial-gradient(120% 60% at 50% 0%, #1a1214 0%, transparent 60%),
+      radial-gradient(100% 50% at 50% 100%, #0c1612 0%, transparent 70%),
+      #050505;
+    display: flex;
+    flex-direction: column;
+    padding: 0 14px 12px;
+  }
+  .island {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 86px;
+    height: 24px;
+    border-radius: 14px;
+    background: #000;
+    z-index: 3;
+  }
+  .status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 44px;
+    padding: 6px 12px 0;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .status-icons {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    margin-left: auto;
+  }
+  .lock {
+    margin-top: 22px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .lock-icon {
+    opacity: 0.85;
+  }
+  .date {
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.7);
+  }
+  .time {
+    font-size: 78px;
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    color: rgba(255, 255, 255, 0.92);
+    margin-top: 2px;
+  }
+
+  .notifs {
+    margin-top: 34px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .notif {
+    padding: 11px 13px 12px;
+    border-radius: 20px;
+    background: rgba(38, 38, 42, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(18px);
+  }
+  .notif.critical {
+    background: rgba(44, 28, 30, 0.85);
+    border-color: rgba(255, 90, 95, 0.35);
+    box-shadow: 0 0 0 1px rgba(255, 90, 95, 0.06), 0 10px 30px -10px rgba(255, 90, 95, 0.35);
+  }
+  .notif header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 7px;
+  }
+  .app {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: rgba(255, 255, 255, 0.55);
+  }
+  .app-icon {
+    width: 16px;
+    height: 16px;
+    border-radius: 5px;
+    background: #2f2f34;
+    display: grid;
+    place-items: center;
+  }
+  .critical .app-icon {
+    background: var(--danger);
+  }
+  .app-icon.green {
+    background: var(--accent);
+  }
+  .when {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.5);
+  }
+  .notif h3 {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 14.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: #fff;
+  }
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--danger);
+    box-shadow: 0 0 8px var(--danger);
+  }
+  .notif p {
+    margin-top: 2px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .bottom {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 8px;
+  }
+  .quick {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    display: grid;
+    place-items: center;
+  }
+  .home-bar {
+    align-self: center;
+    margin-top: 12px;
+    width: 110px;
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.85);
+  }
+</style>

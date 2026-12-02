@@ -1,0 +1,90 @@
+---
+const steps = [
+  {
+    n: "01",
+    title: "Integrate the SDK",
+    body: "Add a few lines of code to your application.",
+  },
+  {
+    n: "02",
+    title: "Collect customer feedback",
+    body: "Capture reviews, support requests and feedback in one place.",
+  },
+  {
+    n: "03",
+    title: "Stay informed",
+    body: "Receive daily email summaries and immediate critical alerts.",
+  },
+];
+---
+
+<section class="section" id="how-it-works">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">How it works</span>
+      <h2>Three steps. No dashboard to check.</h2>
+      <p>Set it up once. The feedback comes to you.</p>
+    </div>
+
+    <ol class="steps">
+      {steps.map((s) => (
+        <li class="step">
+          <span class="n mono">{s.n}</span>
+          <h3>{s.title}</h3>
+          <p>{s.body}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-panel);
+  }
+  .step {
+    padding: 32px 28px 36px;
+    border-right: 1px solid var(--border);
+  }
+  .step:last-child {
+    border-right: 0;
+  }
+  .n {
+    font-size: 13px;
+    color: var(--accent);
+  }
+  h3 {
+    margin-top: 40px;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  p {
+    margin-top: 8px;
+    color: var(--text-2);
+    font-size: 15px;
+  }
+  @media (max-width: 820px) {
+    .steps {
+      grid-template-columns: 1fr;
+    }
+    .step {
+      border-right: 0;
+      border-bottom: 1px solid var(--border);
+      padding: 24px 22px 28px;
+    }
+    .step:last-child {
+      border-bottom: 0;
+    }
+    h3 {
+      margin-top: 20px;
+    }
+  }
+</style>

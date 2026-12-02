@@ -1,0 +1,168 @@
+---
+const points = [
+  { title: "One client, one call", body: "Initialise with your API key and submit from anywhere in your app." },
+  { title: "Typed end to end", body: "Written in TypeScript. Autocomplete for every field and feedback type." },
+  { title: "Four feedback types", body: "Feedback, support requests, reviews and bug reports share the same call." },
+];
+---
+
+<section class="section" id="developers">
+  <div class="container grid">
+    <div>
+      <div class="section-head">
+        <span class="eyebrow">Built for developers</span>
+        <h2>Integrate in minutes, not sprints.</h2>
+        <p>A small, predictable API that fits into the code you already have. No setup wizard, no dashboard to wire up.</p>
+      </div>
+      <ul class="points">
+        {points.map((p) => (
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>
+            <div>
+              <h3>{p.title}</h3>
+              <p>{p.body}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="code-card">
+      <div class="code-head">
+        <span class="lights"><i></i><i></i><i></i></span>
+        <span class="file mono">feedback.ts</span>
+        <span class="lang mono">TypeScript</span>
+      </div>
+<pre class="mono"><code><span class="ln">1</span><span class="k">import</span> {"{"} <span class="c">FeedbackClient</span> {"}"} <span class="k">from</span> <span class="s">"your-sdk"</span>;
+<span class="ln">2</span>
+<span class="ln">3</span><span class="k">const</span> <span class="v">client</span> = <span class="k">new</span> <span class="c">FeedbackClient</span>({"{"}
+<span class="ln">4</span>  apiKey: <span class="s">"YOUR_API_KEY"</span>
+<span class="ln">5</span>{"}"});
+<span class="ln">6</span>
+<span class="ln">7</span><span class="k">await</span> <span class="v">client</span>.feedback.<span class="f">create</span>({"{"}
+<span class="ln">8</span>  message: <span class="s">"Payment is not working"</span>,
+<span class="ln">9</span>  type: <span class="s">"feedback"</span>
+<span class="ln">10</span>{"}"});</code></pre>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .section-head {
+    margin-bottom: 36px;
+  }
+  .points {
+    display: grid;
+    gap: 22px;
+  }
+  .points li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .points svg {
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+  .points h3 {
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .points p {
+    margin-top: 2px;
+    font-size: 14.5px;
+    color: var(--text-2);
+  }
+
+  .code-card {
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    background: #0a0a0b;
+    overflow: hidden;
+    box-shadow: 0 30px 80px -40px rgba(62, 224, 143, 0.2);
+    min-width: 0;
+  }
+  .code-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 40px;
+    padding: 0 14px;
+    border-bottom: 1px solid var(--border);
+    background: #0e0e10;
+  }
+  .lights {
+    display: flex;
+    gap: 7px;
+    width: 70px;
+  }
+  .lights i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #26262a;
+  }
+  .file {
+    font-size: 12px;
+    color: var(--text-2);
+  }
+  .lang {
+    width: 70px;
+    text-align: right;
+    font-size: 11px;
+    color: var(--text-3);
+  }
+  pre {
+    margin: 0;
+    padding: 22px 0 24px;
+    overflow-x: auto;
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: #d4d4d8;
+    tab-size: 2;
+  }
+  code {
+    display: block;
+    font-family: var(--font-mono);
+    white-space: pre;
+    padding-right: 22px;
+  }
+  .ln {
+    display: inline-block;
+    width: 44px;
+    padding-right: 18px;
+    text-align: right;
+    color: #3f3f46;
+    user-select: none;
+  }
+  .k { color: #c792ea; }
+  .s { color: var(--accent); }
+  .c { color: #7cc4ff; }
+  .f { color: #ffd479; }
+  .v { color: #f4f4f5; }
+
+  @media (max-width: 920px) {
+    .grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+  }
+  @media (max-width: 480px) {
+    pre {
+      font-size: 11.5px;
+    }
+    .ln {
+      width: 32px;
+      padding-right: 12px;
+    }
+    code {
+      padding-right: 14px;
+    }
+  }
+</style>
